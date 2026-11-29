@@ -5,12 +5,14 @@ import Section from "./Section";
 import ProfileCard from "./ProfileCard";
 import { weeks } from "./data/weeks";
 import { projects } from "./data";
+import { reactTasks } from "./data/reactTasks";
 import WeekGallery from "./WeekGallery";
+import WeekCard from "./WeekCard";
 import "./App.css";
 
 const filters = ["All", "HTML/CSS", "React"];
 const filterStorageKey = "portfolio-gallery-week-filter";
-const allItemsCount = weeks.length + projects.length;
+const allItemsCount = weeks.length + projects.length + reactTasks.length;
 
 function matchesWeek(week, selected, query) {
   const tagMatches = selected === "All" || week.tag === selected;
@@ -65,6 +67,9 @@ function App() {
   const visibleWeeks = weeks.filter((week) =>
     matchesWeek(week, selected, query),
   );
+  const visibleReactTasks = reactTasks.filter((task) =>
+    matchesWeek(task, selected, query),
+  );
   const visibleProjects = projects.filter((project) =>
     matchesProject(project, selected, query),
   );
@@ -109,6 +114,21 @@ function App() {
       </p>
 
       <WeekGallery weeks={visibleWeeks} />
+
+      <Section
+        title="React Practice Tasks"
+        subtitle="Components, state, effects, and forms from the course task directory."
+      >
+        {visibleReactTasks.length === 0 ? (
+          <p className="empty">No React tasks match</p>
+        ) : (
+          <div className="list">
+            {visibleReactTasks.map((task) => (
+              <WeekCard key={task.id} week={task} />
+            ))}
+          </div>
+        )}
+      </Section>
 
       <Section title="Projects" subtitle="Things I built beyond the weekly tasks">
         <ProjectList projects={visibleProjects} />
