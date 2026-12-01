@@ -195,13 +195,13 @@ export const weeks = [
   },
   {
     id: "week-13-1",
-    title: "Week 13_1 · React Forms & Controlled Components (React)",
+    title: "Week 13_1 — React Forms · Web Programming Week 13_1",
     tag: "React",
-    info: "Six form tasks using controlled inputs, validation, and accessible interactions.",
+    info: "Six missions from the Monday lecture — every form built from scratch with React state, one shared handler, inline validation and accessible markup.",
     links: [
       {
         label: "React Forms & Controlled Components",
-        url: "https://ahmad02072006.github.io/web-programming-class/Web%20week%2013_1/index.html",
+        url: "https://ahmad02072006.github.io/web-programming-class/week-13-1/",
       },
     ],
   },
